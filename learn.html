@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Center | D'Amore Enterprises | Electrical Education NC</title>
+  <meta name="description" content="Learn how electrical systems work — from outlets and circuit breakers to LED lighting and EV chargers. Free educational videos from D'Amore Enterprises, your trusted NC electrical contractor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="photos/logo-favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .video-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--gray-light); transition: var(--transition); }
+    .video-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: linear-gradient(135deg, var(--navy) 0%, #1B2D44 100%); }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .video-coming {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; color: #90A4B4; text-align: center; padding: 24px;
+    }
+    .video-coming svg { opacity: 0.4; }
+    .video-coming-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--white); letter-spacing: 0.02em; }
+    .video-coming-sub { font-size: 0.8rem; color: #6B7B8D; max-width: 260px; line-height: 1.5; }
+    .video-info { padding: 20px 24px; }
+    .video-info h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .video-info p { font-size: .9rem; color: var(--text-muted); line-height: 1.5; }
+    .video-tag { display: inline-block; font-family: var(--font-cond); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); background: rgba(230,180,34,0.1); padding: 3px 10px; border-radius: 100px; margin-bottom: 8px; }
+    .topic-section { margin-bottom: 56px; }
+    .topic-header { margin-bottom: 28px; }
+    .topic-header h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+    .topic-header p { color: var(--text-muted); font-size: .95rem; margin-top: 6px; }
+    /* To swap a YouTube video with your own: just change the YouTube URL in the iframe src */
+    @media(max-width:768px) { .video-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <link rel="canonical" href="https://www.damoreelectric.com/learn.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="D'Amore Enterprises Inc." />
+  <meta property="og:title" content="Learning Center | D'Amore Enterprises | Electrical Education NC" />
+  <meta property="og:description" content="Learn how electrical systems work — from outlets and circuit breakers to LED lighting and EV chargers. Free educational videos from D'Amore Enterprises, your trusted NC electrical contractor." />
+  <meta property="og:url" content="https://www.damoreelectric.com/learn.html" />
+  <meta property="og:image" content="https://www.damoreelectric.com/photos/hero-electrician.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Learning Center | D'Amore Enterprises | Electrical Education NC" />
+  <meta name="twitter:description" content="Learn how electrical systems work — from outlets and circuit breakers to LED lighting and EV chargers. Free educational videos from D'Amore Enterprises, your trusted NC electrical contractor." />
+  <meta name="twitter:image" content="https://www.damoreelectric.com/photos/hero-electrician.jpg" />
+</head>
+<body>
+  <div class="emergency-banner" id="emergencyBanner">
+    <div class="emergency-inner"><span class="bolt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8H7z"/></svg></span><span>24/7 EMERGENCY ELECTRICAL SERVICE —</span><a href="tel:9193667695" class="emergency-link">CALL NOW: (919) 366-7695</a><span class="bolt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8H7z"/></svg></span></div>
+  </div>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav-logo"><img src="photos/logo-icon-nav.png" alt="D'Amore Enterprises Logo" class="logo-mark-img" /><div class="logo-text"><span class="logo-name">D'Amore Enterprises</span><span class="logo-tag">Where Bright Ideas Come From</span></div></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="learn.html" class="nav-link active">Learn</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="book.html" class="nav-link">Book &amp; Pay</a></li>
+      </ul>
+      <div class="nav-actions"><a href="tel:9193667695" class="nav-phone">(919) 366-7695</a><a href="contact.html" class="btn btn-primary">Get a Free Quote</a></div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Learning Center</span></div>
+      <div class="page-eyebrow">Electrical Education</div>
+      <h1>D'Amore<br />Learning Center</h1>
+      <p>Understanding your electrical system helps you make smarter decisions for your home or business. Our team put together these resources to help you learn how things work — no jargon, no sales pitch.</p>
+    </div>
+  </section>
+
+  <!-- ELECTRICAL BASICS -->
+  <section class="section" style="background:var(--off-white)">
+    <div class="container">
+      <div class="topic-section">
+        <div class="topic-header">
+          <span class="section-eyebrow">Electrical Basics</span>
+          <h3>How Your Electrical System Works</h3>
+          <p>These videos explain the fundamentals — how power gets to your home, how outlets work, and what your circuit breaker panel actually does.</p>
+        </div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-wrap"><div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">Basics</span>
+              <h4>How Electricity Works</h4>
+              <p>A clear explanation of how electrical current flows, what voltage and amperage mean, and how power reaches your building.</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">Receptacles</span>
+              <h4>How Outlets &amp; Receptacles Work</h4>
+              <p>What's inside a standard outlet, how GFCI and AFCI outlets protect you, and when it's time to upgrade your receptacles.</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">Panels</span>
+              <h4>How Circuit Breaker Panels Work</h4>
+              <p>What your electrical panel does, why breakers trip, and the signs that it's time for a panel upgrade.</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">Safety</span>
+              <h4>GFCI Protection Explained</h4>
+              <p>How ground fault circuit interrupters save lives, where they're required by code, and how to test yours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-header">
+          <span class="section-eyebrow">LED Lighting</span>
+          <h3>LED Lighting Technology</h3>
+          <p>LED lighting can cut your energy bills by up to 75%. Here's how the technology works and what to look for.</p>
+        </div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">LED</span>
+              <h4>How LED Lights Work</h4>
+              <p>The science behind LEDs — why they're more efficient, last longer, and produce better light quality than traditional bulbs.</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">Comparison</span>
+              <h4>LED vs. Traditional Lighting</h4>
+              <p>A side-by-side comparison of LED, fluorescent, and incandescent — energy usage, lifespan, color temperature, and cost.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-header">
+          <span class="section-eyebrow">EV Charging</span>
+          <h3>Electric Vehicle Charging</h3>
+          <p>Considering an EV charger for your home or business? These videos break down the options.</p>
+        </div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">EV Charging</span>
+              <h4>EV Charging Levels Explained</h4>
+              <p>Level 1 vs. Level 2 vs. DC Fast Charging — what each one means, how fast they charge, and which one you need at home.</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">Installation</span>
+              <h4>Home EV Charger Installation</h4>
+              <p>What's involved in installing a Level 2 charger at home — panel requirements, wiring, permits, and what to expect.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-section" style="margin-bottom:0">
+        <div class="topic-header">
+          <span class="section-eyebrow">Low Voltage &amp; Data</span>
+          <h3>Networking &amp; Structured Cabling</h3>
+          <p>From Cat6 runs to fiber optic backbone — understanding your building's data infrastructure.</p>
+        </div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">Cabling</span>
+              <h4>Structured Cabling Explained</h4>
+              <p>What structured cabling is, why it matters for your business, and the difference between Cat5e, Cat6, and Cat6A.</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="video-coming">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-coming-title">Video Coming Soon</span>
+                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
+              </div>
+            </div>
+            <div class="video-info">
+              <span class="video-tag">Fiber</span>
+              <h4>Fiber Optic Basics</h4>
+              <p>How fiber optic cables transmit data using light, the difference between single-mode and multi-mode, and why fiber is the future.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section final-cta">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+        <h2>Have a Question About Your Electrical System?</h2>
+        <p>Our team is happy to answer questions, explain options, and help you make the right decision for your home or business. No obligation — just honest answers.</p>
+        <div class="cta-actions">
+          <a href="tel:9193667695" class="btn btn-primary btn-lg">(919) 366-7695</a>
+          <a href="contact.html" class="btn btn-outline-white btn-lg">Ask Us a Question</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><div class="footer-logo"><img src="photos/logo-icon-nav.png" alt="D'Amore Enterprises Logo" class="logo-mark-img" /><div class="logo-text"><span class="logo-name">D'Amore Enterprises</span><span class="logo-tag">Where Bright Ideas Come From</span></div></div><p>Veteran-owned electrical contracting team serving North Carolina with precision, integrity, and a commitment to customer satisfaction since 2012.</p><div class="footer-badges"><span class="footer-badge">NC License #U32844</span><span class="footer-badge">Veteran-Owned</span><span class="footer-badge">Fully Insured</span></div></div>
+      <div class="footer-links"><h4>Our Services</h4><ul><li><a href="services.html#residential">Residential Electrical</a></li><li><a href="services.html#commercial">Commercial Electrical</a></li><li><a href="services.html#industrial">Industrial / Heavy Commercial</a></li><li><a href="services.html#ev">EV Charger Installation</a></li><li><a href="services.html#lowvoltage">Low Voltage &amp; Data</a></li><li><a href="services.html#lighting">LED Lighting</a></li></ul></div>
+      <div class="footer-links"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Project Gallery</a></li><li><a href="learn.html">Learning Center</a></li><li><a href="contact.html">Contact</a></li><li><a href="book.html">Book &amp; Pay</a></li></ul></div>
+      <div class="footer-contact"><h4>Contact Us</h4><a href="tel:9193667695" class="footer-contact-item"><span class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><div><strong>Call / Text</strong><span>(919) 366-7695</span></div></a><a href="mailto:info@damoreent.com" class="footer-contact-item"><span class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span><div><strong>Email</strong><span>info@damoreent.com</span></div></a><div class="footer-contact-item"><span class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span><div><strong>Based In</strong><span>Clayton, NC</span></div></div></div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 D'Amore Enterprises Inc. All rights reserved. | NC License #U32844</span><div class="footer-nav"><a href="gallery.html">Gallery</a><a href="learn.html">Learn</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><span class="footer-motto">Honor · Courage · Commitment</span></div></div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
