@@ -123,34 +123,14 @@
   <section class="section" style="background:var(--off-white)">
     <div class="container">
 
-      <!-- 1. CLEAN VIDEO EXPLAINER STAGE + 5-EPISODE PLAYLIST -->
-      <div class="video-hub">
+      <!-- 1. NOTEBOOKLM VIDEO HUB (hidden until real NotebookLM MP4s / YouTube videos are loaded) -->
+      <div class="video-hub" id="videoHub" style="display:none">
         <div class="stage-wrap">
-          <div class="stage-screen" id="stageScreen">
-            <div class="stage-meta">
-              <span class="stage-pill" id="stageTag">Backup Power</span>
-              <span class="stage-step-num" id="stageStep">Slide 1 of 4</span>
-            </div>
-            <div class="stage-body">
-              <h2 id="stageTitle">Standby Generators vs. Portable Interlock Kits</h2>
-              <p id="stageText">Press Play to watch a 90-second North Carolina explainer — or step through the key takeaways below.</p>
-            </div>
-            <div class="stage-progress"><div class="stage-progress-bar" id="stageBar"></div></div>
-          </div>
-          <div class="stage-controls">
-            <div class="stage-btns">
-              <button class="ctrl-btn primary" id="btnPlay">▶ Play Explainer</button>
-              <button class="ctrl-btn" id="btnPrev">← Prev</button>
-              <button class="ctrl-btn" id="btnNext">Next →</button>
-            </div>
-            <label class="voice-toggle">
-              <input type="checkbox" id="voiceToggle" checked /> Read aloud (audio narration)
-            </label>
-          </div>
+          <div class="stage-screen" id="stageScreen"></div>
         </div>
 
         <div class="playlist" id="playlist">
-          <div class="playlist-head">90-Second Topic Explainers (5 Episodes)</div>
+          <div class="playlist-head">Short Topic Videos (5 Episodes)</div>
           <button class="ep-btn active" data-ep="0"><div><span class="ep-title">1. Standby Generators &amp; Interlocks</span><span class="ep-sub">Backup Power · NC Code</span></div><span class="ep-time">1:45</span></button>
           <button class="ep-btn" data-ep="1"><div><span class="ep-title">2. Solar &amp; Battery Storage (Powerwall)</span><span class="ep-sub">Grid-Tied vs. Hybrid vs. Off-Grid</span></div><span class="ep-time">1:50</span></button>
           <button class="ep-btn" data-ep="2"><div><span class="ep-title">3. Level 2 EV Chargers Explained</span><span class="ep-sub">Hardwired 48A vs. NEMA 14-50</span></div><span class="ep-time">1:30</span></button>
@@ -381,129 +361,42 @@
 
   <script src="main.js"></script>
   <script>
-    // ── 90-SECOND INTERACTIVE EXPLAINER STAGE (drop NotebookLM MP4 or YouTube URL into videoUrl anytime) ──
+    // ── REAL NOTEBOOKLM VIDEO LOADER (automatically shows player once real MP4/YouTube URLs are added) ──
     const EPISODES = [
-      {
-        tab: 'generators', tag: 'Backup Power · 1:45', videoUrl: '',
-        slides: [
-          { title: 'Standby Generators vs. Portable Interlocks', text: 'North Carolina ice storms and hurricanes knock out power for days. You have two safe, code-compliant ways to protect your home or business.' },
-          { title: 'Whole-Home Standby + Automatic Transfer Switch', text: 'Permanently fueled by natural gas or propane, a standby generator senses an outage and restores power automatically in 10 to 30 seconds — even when you are out of town.' },
-          { title: 'Portable Generator + 50A Panel Interlock', text: 'For a fraction of the cost, we install a weatherproof 50-amp exterior inlet and a mechanical panel interlock so you can safely run your fridge, well pump, HVAC, and lights. Never backfeed a dryer outlet.' },
-          { title: 'NC Load Calc, Setbacks & County Inspection', text: 'D’Amore Enterprises handles your NEC load calculation, NFPA 37 clearances, county electrical permit, and live outage transfer test under NC Unlimited License U32844.' }
-        ]
-      },
-      {
-        tab: 'solar', tag: 'Solar & Batteries · 1:50', videoUrl: '',
-        slides: [
-          { title: 'How Solar & Battery Backup Actually Work', text: 'Solar panels generate DC electricity and an inverter converts it to usable AC power. The biggest choice is what happens when the utility grid goes down.' },
-          { title: 'Why Grid-Tied Solar Shuts Off in a Blackout', text: 'Standard grid-tied solar without a battery shuts off automatically during a power outage under anti-islanding safety rules so it never backfeeds downed utility lines.' },
-          { title: 'Hybrid Batteries (Powerwall 3) & Off-Grid Barns', text: 'Adding battery storage keeps your lights, fridge, and HVAC running seamlessly through outages — and off-grid solar powers detached barns and farms where new utility poles cost over $20,000.' },
-          { title: 'NEC 120% Busbar Rule & Duke Energy Interconnection', text: 'We engineer rapid shutdown, busbar limits, exterior lockable disconnects, and Duke Energy interconnection cleanly so your system passes inspection the first time.' }
-        ]
-      },
-      {
-        tab: 'ev', tag: 'EV Chargers · 1:30', videoUrl: '',
-        slides: [
-          { title: 'Level 1 vs. Level 2 EV Charging at Home', text: 'A standard 120-volt outlet only adds 3 to 5 miles per hour. A dedicated 240-volt Level 2 charger adds 30 to 44 miles per hour so you wake up full every morning.' },
-          { title: 'Why Hardwired 60A / 48A Is the Gold Standard', text: 'Hardwiring a wall connector eliminates plug-in heat failure points, avoids nuisance GFCI trips, and delivers faster continuous charging for Tesla, Rivian, Ford, and more.' },
-          { title: 'NEMA 14-50 Warning: Skip the $10 Outlet', text: 'If you prefer a plug-in charger, always use an EV-rated industrial Hubbell or Bryant receptacle with a GFCI breaker — cheap residential dryer outlets melt under continuous EV loads.' },
-          { title: 'Smart Load Management & Commercial Stalls', text: 'Even on a full 200-amp panel or commercial lot, smart load-sharing lets you add EV charging safely without an expensive utility transformer upgrade.' }
-        ]
-      },
-      {
-        tab: 'panels', tag: 'Panels & Surge · 1:40', videoUrl: '',
-        slides: [
-          { title: 'Signs Your Electrical Panel Is Maxed Out', text: 'Frequent breaker trips, dimming lights when the AC starts, warm panel covers, or legacy Federal Pacific and Zinsco panels are clear signs it is time for an upgrade.' },
-          { title: '100A to 200A Service Upgrades', text: 'Upgrading to a modern 200-amp service gives you safe capacity for EV chargers, heat pumps, tankless heaters, and backup generators — with clean, labeled circuits.' },
-          { title: 'Whole-Home Surge Protection (NEC 230.67)', text: 'Now required on new and replaced NC residential services, a panel-mounted surge protector shields your HVAC boards, appliances, and electronics from lightning and grid spikes.' },
-          { title: 'Smart Panels & Automatic Load Shedding', text: 'Modern smart panels let you monitor circuits from your phone and shed non-essential loads automatically during outages.' }
-        ]
-      },
-      {
-        tab: 'commercial', tag: 'Commercial & GCs · 1:45', videoUrl: '',
-        slides: [
-          { title: 'The $60,000 NC Electrical License Trap', text: 'In North Carolina, a Limited electrical license caps total project value at $60,000 — including owner and GC-furnished gear and fixtures. Hiring the wrong class can halt your permit.' },
-          { title: 'NC Unlimited License #U32844 — Statewide', text: 'D’Amore Enterprises holds an Unlimited NC electrical license with zero dollar cap across all 100 counties — handling 800-amp to 1200-amp ground-up QSR restaurants, retail, and industrial builds.' },
-          { title: 'Protecting Your Certificate of Occupancy', text: 'We submit Duke Energy Commercial Service Load Sheets early to prevent 6-week meter-set delays, and walk a 12-point pre-final checklist so Electrical Finals pass on the first visit.' },
-          { title: 'Fast Commercial Bidding & Same-Day COI', text: 'Send your Dropbox, Procore, or PlanHub link at damoreelectric.com/commercial-gc.html or email info@damoreent.com.' }
-        ]
-      }
+      { tab: 'generators', videoUrl: '' },
+      { tab: 'solar',      videoUrl: '' },
+      { tab: 'ev',         videoUrl: '' },
+      { tab: 'panels',     videoUrl: '' },
+      { tab: 'commercial', videoUrl: '' }
     ];
 
-    let curEp = 0, curSlide = 0, playing = false, timer = null;
-
-    function stopSpeech() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
-
-    function renderStage(speakNow) {
-      const ep = EPISODES[curEp];
+    function loadEpisode(idx) {
+      const ep = EPISODES[idx];
+      if (!ep || !ep.videoUrl) return;
       const screen = document.getElementById('stageScreen');
-      if (ep.videoUrl) {
-        screen.innerHTML = ep.videoUrl.endsWith('.mp4')
-          ? `<video src="${ep.videoUrl}" controls autoplay playsinline></video>`
-          : `<iframe src="${ep.videoUrl}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
-        return;
-      }
-      const s = ep.slides[curSlide];
-      document.getElementById('stageTag').textContent = ep.tag;
-      document.getElementById('stageStep').textContent = `Slide ${curSlide + 1} of ${ep.slides.length}`;
-      document.getElementById('stageTitle').textContent = s.title;
-      document.getElementById('stageText').textContent = s.text;
-      document.getElementById('stageBar').style.width = `${((curSlide + 1) / ep.slides.length) * 100}%`;
-      document.getElementById('btnPlay').textContent = playing ? '❚❚ Pause' : '▶ Play Explainer';
-
-      stopSpeech();
-      if (speakNow && playing && document.getElementById('voiceToggle').checked && 'speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(s.title + '. ' + s.text);
-        u.rate = 1.02;
-        u.onend = () => { if (playing) advanceSlide(); };
-        window.speechSynthesis.speak(u);
-      } else if (playing) {
-        clearTimeout(timer);
-        timer = setTimeout(advanceSlide, 7500);
-      }
+      screen.innerHTML = ep.videoUrl.endsWith('.mp4')
+        ? `<video src="${ep.videoUrl}" controls playsinline></video>`
+        : `<iframe src="${ep.videoUrl}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
     }
-
-    function advanceSlide() {
-      const ep = EPISODES[curEp];
-      if (curSlide < ep.slides.length - 1) {
-        curSlide++;
-        renderStage(true);
-      } else {
-        playing = false;
-        renderStage(false);
-      }
-    }
-
-    document.getElementById('btnPlay').addEventListener('click', () => {
-      playing = !playing;
-      if (playing && curSlide === EPISODES[curEp].slides.length - 1) curSlide = 0;
-      clearTimeout(timer);
-      renderStage(playing);
-    });
-    document.getElementById('btnPrev').addEventListener('click', () => {
-      clearTimeout(timer);
-      curSlide = Math.max(0, curSlide - 1);
-      renderStage(playing);
-    });
-    document.getElementById('btnNext').addEventListener('click', () => {
-      clearTimeout(timer);
-      curSlide = Math.min(EPISODES[curEp].slides.length - 1, curSlide + 1);
-      renderStage(playing);
-    });
 
     function switchTab(tabId) {
       document.querySelectorAll('.topic-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
     }
 
+    if (EPISODES.some(e => e.videoUrl)) {
+      document.getElementById('videoHub').style.display = 'grid';
+      const firstReady = EPISODES.findIndex(e => e.videoUrl);
+      loadEpisode(firstReady);
+    }
+
     document.querySelectorAll('.ep-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        clearTimeout(timer); stopSpeech(); playing = false;
-        curEp = parseInt(btn.dataset.ep, 10); curSlide = 0;
+        const idx = parseInt(btn.dataset.ep, 10);
         document.querySelectorAll('.ep-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        switchTab(EPISODES[curEp].tab);
-        renderStage(false);
+        switchTab(EPISODES[idx].tab);
+        loadEpisode(idx);
       });
     });
 
@@ -549,7 +442,6 @@
     ['led-count', 'led-type', 'led-hours'].forEach(id => document.getElementById(id).addEventListener('input', updateLedCalc));
     updatePanelCalc();
     updateLedCalc();
-    renderStage(false);
   </script>
 </body>
 </html>
