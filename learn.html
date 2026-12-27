@@ -87,6 +87,11 @@
       .stage-screen { padding: 22px; }
       .stage-body h2 { font-size: 1.25rem; }
     }
+    .tab-video-card { background: #0B1522; border-radius: 14px; overflow: hidden; border: 1px solid rgba(230,180,34,0.32); box-shadow: 0 14px 36px rgba(11,21,34,0.16); margin-bottom: 28px; }
+    .tab-video-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 20px; background: #0E1B2A; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .tab-video-title { font-family: var(--font-body); font-size: 1rem; font-weight: 700; color: #FFFFFF; margin: 0; }
+    .tab-video-badge { font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; background: rgba(230,180,34,0.18); color: #FCD34D; border: 1px solid rgba(230,180,34,0.35); padding: 4px 10px; border-radius: 100px; }
+    .tab-video-player { width: 100%; max-height: 520px; display: block; background: #000; aspect-ratio: 16 / 9; }
   </style>
 </head>
 <body>
@@ -123,22 +128,6 @@
   <section class="section" style="background:var(--off-white)">
     <div class="container">
 
-      <!-- 1. NOTEBOOKLM VIDEO HUB (hidden until real NotebookLM MP4s / YouTube videos are loaded) -->
-      <div class="video-hub" id="videoHub" style="display:none">
-        <div class="stage-wrap">
-          <div class="stage-screen" id="stageScreen"></div>
-        </div>
-
-        <div class="playlist" id="playlist">
-          <div class="playlist-head">Short Topic Videos (5 Episodes)</div>
-          <button class="ep-btn active" data-ep="0"><div><span class="ep-title">1. Standby Generators &amp; Interlocks</span><span class="ep-sub">Backup Power · NC Code</span></div><span class="ep-time">1:45</span></button>
-          <button class="ep-btn" data-ep="1"><div><span class="ep-title">2. Solar &amp; Battery Storage (Powerwall)</span><span class="ep-sub">Grid-Tied vs. Hybrid vs. Off-Grid</span></div><span class="ep-time">1:50</span></button>
-          <button class="ep-btn" data-ep="2"><div><span class="ep-title">3. Level 2 EV Chargers Explained</span><span class="ep-sub">Hardwired 48A vs. NEMA 14-50</span></div><span class="ep-time">1:30</span></button>
-          <button class="ep-btn" data-ep="3"><div><span class="ep-title">4. 200A Panels, Smart Load &amp; Surge</span><span class="ep-sub">NEC 230.67 · Capacity Upgrades</span></div><span class="ep-time">1:40</span></button>
-          <button class="ep-btn" data-ep="4"><div><span class="ep-title">5. Commercial &amp; NC Unlimited #U32844</span><span class="ep-sub">For General Contractors &amp; GCs</span></div><span class="ep-time">1:45</span></button>
-        </div>
-      </div>
-
       <!-- 2. SINGLE-TOPIC TAB SWITCHER (UNCLUTTERED — ONE TOPIC AT A TIME) -->
       <div class="topic-tabs" role="tablist">
         <button class="topic-tab active" data-tab="generators">Generators</button>
@@ -152,6 +141,16 @@
 
       <!-- TAB: GENERATORS -->
       <div class="tab-panel active" id="tab-generators">
+        <div class="tab-video-card">
+          <div class="tab-video-head">
+            <h3 class="tab-video-title">The NC Ice Storm Survival Guide — Standby Generators & Interlocks</h3>
+            <span class="tab-video-badge">Backup Power Video</span>
+          </div>
+          <video class="tab-video-player" controls playsinline preload="metadata">
+            <source src="videos/generators-nc-ice-storm.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
         <div class="guide-grid">
           <div class="guide-card">
             <span class="guide-tag">Standby vs. Portable</span>
@@ -180,6 +179,16 @@
 
       <!-- TAB: SOLAR -->
       <div class="tab-panel" id="tab-solar">
+        <div class="tab-video-card">
+          <div class="tab-video-head">
+            <h3 class="tab-video-title">The Solar Resilience Paradox — Grid-Tied vs. Battery Backup in NC</h3>
+            <span class="tab-video-badge">Solar & Battery Video</span>
+          </div>
+          <video class="tab-video-player" controls playsinline preload="metadata">
+            <source src="videos/solar-resilience-nc.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
         <div class="guide-grid">
           <div class="guide-card">
             <span class="guide-tag">How Solar Works</span>
@@ -208,6 +217,16 @@
 
       <!-- TAB: EV CHARGERS -->
       <div class="tab-panel" id="tab-ev">
+        <div class="tab-video-card">
+          <div class="tab-video-head">
+            <h3 class="tab-video-title">The Right Way to Charge Your EV at Home (Hardwired vs. NEMA 14-50)</h3>
+            <span class="tab-video-badge">EV Charging Video</span>
+          </div>
+          <video class="tab-video-player" controls playsinline preload="metadata">
+            <source src="videos/ev-charging-at-home.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
         <div class="guide-grid">
           <div class="guide-card">
             <span class="guide-tag">Home Charging</span>
@@ -235,6 +254,16 @@
 
       <!-- TAB: PANELS & SURGE -->
       <div class="tab-panel" id="tab-panels">
+        <div class="tab-video-card">
+          <div class="tab-video-head">
+            <h3 class="tab-video-title">The 21st-Century Command Center — 200A Panels, Smart Load & Surge</h3>
+            <span class="tab-video-badge">Panels & Surge Video</span>
+          </div>
+          <video class="tab-video-player" controls playsinline preload="metadata">
+            <source src="videos/panels-command-center.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
         <div class="guide-grid">
           <div class="guide-card">
             <span class="guide-tag">Trending Upgrade</span>
@@ -261,6 +290,16 @@
 
       <!-- TAB: COMMERCIAL & GCS -->
       <div class="tab-panel" id="tab-commercial">
+        <div class="tab-video-card">
+          <div class="tab-video-head">
+            <h3 class="tab-video-title">North Carolina Electrical & Energy Guide — D'Amore Enterprises (#U32844)</h3>
+            <span class="tab-video-badge">NC Electrical Overview</span>
+          </div>
+          <video class="tab-video-player" controls playsinline preload="metadata">
+            <source src="videos/nc-electrical-energy-guide.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
         <div class="guide-grid">
           <div class="guide-card">
             <span class="guide-tag">NC Licensing Law</span>
@@ -380,6 +419,7 @@
     }
 
     function switchTab(tabId) {
+      document.querySelectorAll('.tab-video-player').forEach(v => { try { v.pause(); } catch {} });
       document.querySelectorAll('.topic-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
     }
