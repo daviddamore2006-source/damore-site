@@ -27,7 +27,18 @@
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: var(--radius); }
     .lightbox-close { position: absolute; top: 20px; right: 24px; color: white; font-size: 2rem; cursor: pointer; background: none; border: none; }
-    @media(max-width:768px) { .before-after-grid { grid-template-columns: 1fr; } }
+        .cs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 56px; }
+    .cs-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--gray-light); padding: 26px; box-shadow: 0 8px 24px rgba(14,27,42,0.06); display: flex; flex-direction: column; }
+    .cs-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .cs-badge { font-family: var(--font-cond); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+    .cs-badge-done { background: #E0E7FF; color: #1E3A8A; }
+    .cs-badge-active { background: #FEF3C7; color: #92400E; }
+    .cs-loc { font-size: .82rem; color: var(--gray); font-weight: 600; }
+    .cs-card h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
+    .cs-specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .cs-spec { background: #F4F7FA; color: var(--navy); font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 1px solid #E2E8F0; }
+    .cs-card p { font-size: .92rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+    @media(max-width:768px) { .before-after-grid, .cs-grid { grid-template-columns: 1fr; } }
   </style>
 
   <link rel="canonical" href="https://www.damoreelectric.com/gallery.html" />
@@ -52,6 +63,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="commercial-gc.html" class="nav-link">Commercial / GCs</a></li>
         <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
         <li><a href="learn.html" class="nav-link">Learn</a></li>
         <li><a href="about.html" class="nav-link">About</a></li>
@@ -69,6 +81,46 @@
       <div class="page-eyebrow">Our Work</div>
       <h1>See Our Work<br />In Action</h1>
       <p>Real projects, real results. Every photo in this gallery is an actual D'Amore Enterprises installation — no stock images.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED COMMERCIAL CASE STUDIES -->
+  <section class="section" style="background:var(--white);padding-bottom:24px">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Proven Execution</span>
+        <h2 class="section-title">Featured Commercial Case Studies</h2>
+        <p class="section-sub">Real ground-up builds, commercial services, and facility upgrades across North Carolina — backed by NC Unlimited License #U32844.</p>
+      </div>
+      <div class="cs-grid">
+        <div class="cs-card">
+          <div class="cs-top"><span class="cs-badge cs-badge-done">Completed · Final Passed</span><span class="cs-loc">Rolesville, NC · Wake County</span></div>
+          <h3>The Learning Experience — Ground-Up Commercial Build</h3>
+          <div class="cs-specs"><span class="cs-spec">800A 3-Phase Service</span><span class="cs-spec">Duke Energy CT Metering</span><span class="cs-spec">Wake County AHJ</span></div>
+          <p>Complete ground-up commercial electrical installation for a new childcare education center — including 800A service gear, tamper-resistant classroom circuits, rooftop HVAC connections, site lighting, and full Wake County Electrical Final sign-off.</p>
+        </div>
+        <div class="cs-card">
+          <div class="cs-top"><span class="cs-badge cs-badge-active">Active Multi-Site</span><span class="cs-loc">Denver &amp; Concord, NC · Catawba &amp; Cabarrus</span></div>
+          <h3>Zaxby's Ground-Up QSR Restaurants (2 Stores)</h3>
+          <div class="cs-specs"><span class="cs-spec">1000A &amp; 1200A Services</span><span class="cs-spec">Commercial Kitchen + Shunt-Trip</span><span class="cs-spec">Site Pole Lighting</span></div>
+          <p>Full-scope ground-up quick-service restaurant electrical across two NC locations: underground conduit, Duke Energy load sheets &amp; service coordination, high-capacity kitchen equipment &amp; hood shunt-trip panels, and exterior drive-thru lighting.</p>
+        </div>
+        <div class="cs-card">
+          <div class="cs-top"><span class="cs-badge cs-badge-active">Active Facility Partner</span><span class="cs-loc">Raleigh, NC · Wake County</span></div>
+          <h3>WRAL Soccer Park / NCFC Youth Facility</h3>
+          <div class="cs-specs"><span class="cs-spec">Commercial Site Power</span><span class="cs-spec">Automated Controls</span><span class="cs-spec">Duke Energy HQ Load Design</span></div>
+          <p>Ongoing commercial electrical engineering support and field execution for one of the Triangle's premier athletic complexes — covering site power coordination, irrigation pump electrical, and multi-zone automated restroom heater controls.</p>
+        </div>
+        <div class="cs-card">
+          <div class="cs-top"><span class="cs-badge cs-badge-active">Commercial Retail</span><span class="cs-loc">Raleigh, NC · Wake County</span></div>
+          <h3>Crabtree Valley Mall — Retail &amp; Parking Deck Electrical</h3>
+          <div class="cs-specs"><span class="cs-spec">Active Retail Environment</span><span class="cs-spec">Parking Deck Conduit</span><span class="cs-spec">Exterior LED &amp; Torch Lights</span></div>
+          <p>Complex commercial service work inside an operating regional mall — including Blue Deck conduit relocation, exterior architectural torch-light retrofits, and after-hours troubleshooting with zero disruption to mall tenants.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-bottom:24px;">
+        <a href="commercial-gc.html" class="btn btn-primary">Request a Commercial Bid or GC Prequalification →</a>
+      </div>
     </div>
   </section>
 
