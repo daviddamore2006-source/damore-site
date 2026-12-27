@@ -2,49 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learning Center | D'Amore Enterprises | Electrical Education NC</title>
-  <meta name="description" content="Learn how electrical systems work — from outlets and circuit breakers to LED lighting and EV chargers. Free educational videos from D'Amore Enterprises, your trusted NC electrical contractor." />
+  <title>Learning Center | Generators, Solar, EV Chargers &amp; NC Electrical Guides | D'Amore Enterprises</title>
+  <meta name="description" content="Plain-English North Carolina electrical guides and interactive calculators from D'Amore Enterprises (NC License #U32844) — standby generators, solar &amp; battery storage, EV chargers, panel upgrades, and commercial electrical." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="photos/logo-favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-    .video-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--gray-light); transition: var(--transition); }
-    .video-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: linear-gradient(135deg, var(--navy) 0%, #1B2D44 100%); }
-    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-    .video-coming {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 12px; color: #90A4B4; text-align: center; padding: 24px;
+    .learn-jump { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(230,180,34,0.25); padding: 14px 0; position: sticky; top: 72px; z-index: 40; }
+    .learn-jump-inner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+    .jump-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 100px; background: rgba(255,255,255,0.07); color: #E2E8F0; font-family: var(--font-cond); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.12); transition: var(--transition); }
+    .jump-pill:hover { background: var(--orange); color: var(--navy); border-color: var(--orange); }
+
+    .safety-strip { background: linear-gradient(135deg, #1B2A3D 0%, #0E1B2A 100%); border-left: 5px solid #EF4444; border-radius: var(--radius-lg); padding: 24px 28px; color: var(--white); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin-bottom: 48px; }
+    .safety-strip h3 { font-family: var(--font-display); font-size: 1.35rem; color: var(--white); margin-bottom: 8px; }
+    .safety-strip ul { margin: 0; padding-left: 18px; color: #CBD5E1; font-size: 0.92rem; line-height: 1.65; }
+    .safety-badge { display: inline-block; background: rgba(239,68,68,0.18); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); font-family: var(--font-cond); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 8px; }
+
+    .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-bottom: 56px; }
+    .tool-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--gray-light); padding: 28px; box-shadow: 0 8px 24px rgba(14,27,42,0.06); display: flex; flex-direction: column; }
+    .tool-card h3 { font-family: var(--font-display); font-size: 1.35rem; color: var(--navy); margin: 8px 0 6px; }
+    .tool-card > p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
+    .tool-field { margin-bottom: 14px; }
+    .tool-field label { display: block; font-family: var(--font-cond); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--navy); margin-bottom: 5px; }
+    .tool-field select, .tool-field input { width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: var(--font-body); font-size: 0.95rem; color: var(--navy); background: #F8FAFC; }
+    .tool-result { margin-top: 16px; padding: 16px 18px; border-radius: 10px; background: #0E1B2A; color: #E2E8F0; font-size: 0.9rem; line-height: 1.55; border-left: 4px solid var(--orange); }
+    .tool-result strong { color: var(--orange); }
+
+    .topic-section { margin-bottom: 56px; scroll-margin-top: 140px; }
+    .topic-header { margin-bottom: 24px; }
+    .topic-header h3 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: var(--navy); }
+    .topic-header p { color: var(--text-muted); font-size: .96rem; margin-top: 6px; max-width: 760px; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .guide-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--gray-light); padding: 24px 26px; transition: var(--transition); display: flex; flex-direction: column; }
+    .guide-card:hover { box-shadow: var(--shadow-lg); border-color: rgba(230,180,34,0.5); }
+    .guide-tag { display: inline-block; align-self: flex-start; font-family: var(--font-cond); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A6A00; background: rgba(230,180,34,0.16); padding: 3px 10px; border-radius: 100px; margin-bottom: 10px; }
+    .guide-card h4 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.25; }
+    .guide-card p { font-size: .92rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+    .guide-points { margin: 0 0 16px; padding-left: 18px; color: #334E68; font-size: .9rem; line-height: 1.6; }
+    .guide-points li { margin-bottom: 6px; }
+    .guide-callout { margin-top: auto; padding: 12px 14px; background: #F4F7FA; border-radius: 8px; border-left: 3px solid var(--navy); font-size: .84rem; color: var(--navy); line-height: 1.45; }
+    .guide-callout a { color: #B45309; font-weight: 700; text-decoration: none; }
+    .guide-callout a:hover { text-decoration: underline; }
+
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item { background: var(--white); border: 1px solid var(--gray-light); border-radius: 10px; overflow: hidden; }
+    .faq-item summary { padding: 16px 20px; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--navy); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; font-size: 1.4rem; color: var(--orange); font-weight: 700; line-height: 1; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-body { padding: 0 20px 18px; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; border-top: 1px solid #F1F5F9; padding-top: 12px; }
+
+    @media(max-width:900px) {
+      .tools-grid, .guide-grid { grid-template-columns: 1fr; }
+      .safety-strip { grid-template-columns: 1fr; }
+      .learn-jump { position: static; }
     }
-    .video-coming svg { opacity: 0.4; }
-    .video-coming-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--white); letter-spacing: 0.02em; }
-    .video-coming-sub { font-size: 0.8rem; color: #6B7B8D; max-width: 260px; line-height: 1.5; }
-    .video-info { padding: 20px 24px; }
-    .video-info h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-    .video-info p { font-size: .9rem; color: var(--text-muted); line-height: 1.5; }
-    .video-tag { display: inline-block; font-family: var(--font-cond); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); background: rgba(230,180,34,0.1); padding: 3px 10px; border-radius: 100px; margin-bottom: 8px; }
-    .topic-section { margin-bottom: 56px; }
-    .topic-header { margin-bottom: 28px; }
-    .topic-header h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--navy); }
-    .topic-header p { color: var(--text-muted); font-size: .95rem; margin-top: 6px; }
-    /* To swap a YouTube video with your own: just change the YouTube URL in the iframe src */
-    @media(max-width:768px) { .video-grid { grid-template-columns: 1fr; } }
   </style>
 
   <link rel="canonical" href="https://www.damoreelectric.com/learn.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="D'Amore Enterprises Inc." />
-  <meta property="og:title" content="Learning Center | D'Amore Enterprises | Electrical Education NC" />
-  <meta property="og:description" content="Learn how electrical systems work — from outlets and circuit breakers to LED lighting and EV chargers. Free educational videos from D'Amore Enterprises, your trusted NC electrical contractor." />
+  <meta property="og:title" content="Learning Center | Generators, Solar, EV Chargers &amp; NC Electrical Guides | D'Amore Enterprises" />
+  <meta property="og:description" content="Plain-English North Carolina electrical guides and interactive calculators — standby generators, solar &amp; battery storage, EV chargers, panel upgrades, and commercial electrical." />
   <meta property="og:url" content="https://www.damoreelectric.com/learn.html" />
   <meta property="og:image" content="https://www.damoreelectric.com/photos/hero-electrician.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Learning Center | D'Amore Enterprises | Electrical Education NC" />
-  <meta name="twitter:description" content="Learn how electrical systems work — from outlets and circuit breakers to LED lighting and EV chargers. Free educational videos from D'Amore Enterprises, your trusted NC electrical contractor." />
+  <meta name="twitter:title" content="Learning Center | Generators, Solar, EV Chargers &amp; NC Electrical Guides" />
+  <meta name="twitter:description" content="Plain-English NC electrical guides and calculators from D'Amore Enterprises (NC License #U32844)." />
   <meta name="twitter:image" content="https://www.damoreelectric.com/photos/hero-electrician.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a permit to install a Level 2 EV charger or standby generator in North Carolina?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. North Carolina counties require an electrical permit and inspection for new 240V Level 2 EV charger circuits, standby generators, transfer switches, solar/battery systems, and panel upgrades. D'Amore Enterprises (NC License #U32844) handles permitting and AHJ inspections across North Carolina."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can my 200A panel handle an EV charger without upgrading my service?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In most cases, yes. A licensed electrician runs an NEC Article 220 load calculation to confirm available capacity. Even if a 200A panel is near capacity, smart load-management devices or a hardwired EV charger with adjustable amperage can often avoid a costly 400A service upgrade."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between an NC Unlimited electrical license and a Limited license?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In North Carolina, a Limited electrical license caps total project value (including furnished materials) at $60,000, while an Unlimited license like D'Amore Enterprises #U32844 has no dollar cap and authorizes commercial, industrial, and residential electrical projects of any size statewide."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="emergency-banner" id="emergencyBanner">
@@ -70,193 +129,304 @@
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Learning Center</span></div>
-      <div class="page-eyebrow">Electrical Education</div>
+      <div class="page-eyebrow">NC Electrical Education &amp; Tools</div>
       <h1>D'Amore<br />Learning Center</h1>
-      <p>Understanding your electrical system helps you make smarter decisions for your home or business. Our team put together these resources to help you learn how things work — no jargon, no sales pitch.</p>
+      <p>Plain-English North Carolina electrical guides, interactive calculators, and code checklists — covering standby generators, solar &amp; battery backup, EV chargers, smart panels, and commercial construction. No fluff, no sales pitch.</p>
     </div>
   </section>
 
-  <!-- ELECTRICAL BASICS -->
+  <!-- QUICK JUMP BAR -->
+  <div class="learn-jump">
+    <div class="container learn-jump-inner">
+      <a href="#tools" class="jump-pill">Calculators</a>
+      <a href="#generators" class="jump-pill">Generators</a>
+      <a href="#solar" class="jump-pill">Solar &amp; Batteries</a>
+      <a href="#ev" class="jump-pill">EV Chargers</a>
+      <a href="#panels" class="jump-pill">Panels &amp; Smart Home</a>
+      <a href="#commercial" class="jump-pill">Commercial &amp; GCs</a>
+      <a href="#faq" class="jump-pill">NC Code FAQs</a>
+    </div>
+  </div>
+
   <section class="section" style="background:var(--off-white)">
     <div class="container">
-      <div class="topic-section">
-        <div class="topic-header">
-          <span class="section-eyebrow">Electrical Basics</span>
-          <h3>How Your Electrical System Works</h3>
-          <p>These videos explain the fundamentals — how power gets to your home, how outlets work, and what your circuit breaker panel actually does.</p>
+
+      <!-- EMERGENCY SAFETY STRIP -->
+      <div class="safety-strip">
+        <div>
+          <span class="safety-badge">Emergency Safety Checklist</span>
+          <h3>Smell Burning Plastic, Hear Buzzing, or See Sparks?</h3>
+          <ul>
+            <li><strong>Step 1:</strong> Shut off the affected circuit breaker — or the main breaker if safe and dry.</li>
+            <li><strong>Step 2:</strong> Never touch a wet panel, humming meter base, or warm receptacle.</li>
+            <li><strong>Step 3:</strong> Call a licensed NC electrician immediately (or 911 if there is active smoke or fire).</li>
+          </ul>
         </div>
-        <div class="video-grid">
-          <div class="video-card">
-            <div class="video-wrap"><div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
+        <div>
+          <a href="tel:9193667695" class="btn btn-primary btn-lg" style="white-space:nowrap">24/7 Emergency: (919) 366-7695</a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TOOLS -->
+      <div class="topic-section" id="tools">
+        <div class="topic-header">
+          <span class="section-eyebrow">Interactive Tools</span>
+          <h3>Quick Calculators Before You Spend a Dollar</h3>
+          <p>Check your panel readiness for an EV charger, generator, or solar backup — or estimate how much a commercial LED retrofit saves per year.</p>
+        </div>
+        <div class="tools-grid">
+          <!-- TOOL 1: PANEL & HIGH-LOAD READINESS CHECKER -->
+          <div class="tool-card">
+            <span class="guide-tag">Home &amp; Commercial</span>
+            <h3>Panel &amp; EV / Generator Readiness Checker</h3>
+            <p>Answer 3 quick questions to see whether your current electrical panel can handle a new high-demand load.</p>
+            <div class="tool-field">
+              <label for="calc-panel">Current Main Panel Size</label>
+              <select id="calc-panel">
+                <option value="100">100 Amp (older home / small panel)</option>
+                <option value="150">150 Amp</option>
+                <option value="200" selected>200 Amp (standard modern home)</option>
+                <option value="400">400 Amp / Commercial 3-Phase</option>
+              </select>
             </div>
-            <div class="video-info">
-              <span class="video-tag">Basics</span>
-              <h4>How Electricity Works</h4>
-              <p>A clear explanation of how electrical current flows, what voltage and amperage mean, and how power reaches your building.</p>
+            <div class="tool-field">
+              <label for="calc-slots">Open Breaker Spaces Available</label>
+              <select id="calc-slots">
+                <option value="none">Full — 0 open spaces</option>
+                <option value="few" selected>2–4 open spaces</option>
+                <option value="plenty">6+ open spaces</option>
+              </select>
             </div>
+            <div class="tool-field">
+              <label for="calc-load">What Are You Planning to Add?</label>
+              <select id="calc-load">
+                <option value="ev">Level 2 EV Charger (48A / 60A circuit)</option>
+                <option value="gen">Whole-Home Standby Generator + ATS</option>
+                <option value="solar">Solar + Battery Storage (Powerwall / Hybrid)</option>
+                <option value="sub">Shop Subpanel / Hot Tub (50A–100A)</option>
+              </select>
+            </div>
+            <div class="tool-result" id="panelResult"></div>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:14px;justify-content:center">Request an Exact NEC Load Calculation →</a>
           </div>
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
+
+          <!-- TOOL 2: COMMERCIAL LED SAVINGS ESTIMATOR -->
+          <div class="tool-card">
+            <span class="guide-tag">Commercial &amp; Warehouse</span>
+            <h3>LED Lighting Energy Savings Estimator</h3>
+            <p>Estimate annual electricity savings when upgrading fluorescent or metal-halide fixtures to modern commercial LEDs (based on NC average ~$0.13/kWh).</p>
+            <div class="tool-field">
+              <label for="led-count">Number of Fixtures</label>
+              <input type="number" id="led-count" value="40" min="1" max="5000" />
             </div>
-            <div class="video-info">
-              <span class="video-tag">Receptacles</span>
-              <h4>How Outlets &amp; Receptacles Work</h4>
-              <p>What's inside a standard outlet, how GFCI and AFCI outlets protect you, and when it's time to upgrade your receptacles.</p>
+            <div class="tool-field">
+              <label for="led-type">Current Fixture Type</label>
+              <select id="led-type">
+                <option value="120,40">4-Lamp T8 / T12 Fluorescent (~120W → 40W LED)</option>
+                <option value="458,150" selected>400W Metal Halide High-Bay / Parking Lot (~458W → 150W LED)</option>
+                <option value="295,100">250W Wall Pack / Shoebox (~295W → 100W LED)</option>
+              </select>
             </div>
-          </div>
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
+            <div class="tool-field">
+              <label for="led-hours">Operating Hours Per Day</label>
+              <input type="number" id="led-hours" value="12" min="1" max="24" />
             </div>
-            <div class="video-info">
-              <span class="video-tag">Panels</span>
-              <h4>How Circuit Breaker Panels Work</h4>
-              <p>What your electrical panel does, why breakers trip, and the signs that it's time for a panel upgrade.</p>
-            </div>
-          </div>
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
-            </div>
-            <div class="video-info">
-              <span class="video-tag">Safety</span>
-              <h4>GFCI Protection Explained</h4>
-              <p>How ground fault circuit interrupters save lives, where they're required by code, and how to test yours.</p>
-            </div>
+            <div class="tool-result" id="ledResult"></div>
+            <a href="contact.html" class="btn btn-secondary" style="margin-top:14px;justify-content:center">Get a Commercial LED Retrofit Quote →</a>
           </div>
         </div>
       </div>
 
-      <div class="topic-section">
+      <!-- SECTION 1: GENERATORS -->
+      <div class="topic-section" id="generators">
         <div class="topic-header">
-          <span class="section-eyebrow">LED Lighting</span>
-          <h3>LED Lighting Technology</h3>
-          <p>LED lighting can cut your energy bills by up to 75%. Here's how the technology works and what to look for.</p>
+          <span class="section-eyebrow">Backup Power</span>
+          <h3>Generators &amp; Generator Installation</h3>
+          <p>North Carolina ice storms and hurricanes knock out power for days. Here is how standby and portable generator installations actually work — safely and up to code.</p>
         </div>
-        <div class="video-grid">
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
-            </div>
-            <div class="video-info">
-              <span class="video-tag">LED</span>
-              <h4>How LED Lights Work</h4>
-              <p>The science behind LEDs — why they're more efficient, last longer, and produce better light quality than traditional bulbs.</p>
-            </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <span class="guide-tag">Standby vs. Portable</span>
+            <h4>Whole-Home Standby Generators vs. Portable Interlock Kits</h4>
+            <p>You don't always need a $15,000+ standby unit — the right setup depends on whether you want automatic whole-home power or budget-friendly essential circuits.</p>
+            <ul class="guide-points">
+              <li><strong>Whole-Home Standby (Generac, Kohler, Cummins):</strong> Permanently mounted outside on a pad, fueled by natural gas or propane. An <strong>Automatic Transfer Switch (ATS)</strong> senses an outage and starts the generator in 10–30 seconds — even when you're out of town.</li>
+              <li><strong>Portable Generator + Interlock Kit (50A Inlet):</strong> We install a weatherproof exterior 50A inlet box and a mechanical <strong>panel interlock</strong> so you can safely power selected breakers (fridge, well pump, HVAC, lights) at a fraction of the cost.</li>
+              <li><strong>Never backfeed a dryer outlet ("suicide cord"):</strong> It is illegal, lethal to utility linemen, and voids home insurance.</li>
+            </ul>
+            <div class="guide-callout"><strong>Need backup power before storm season?</strong> <a href="contact.html">Request a generator sizing &amp; installation quote →</a></div>
           </div>
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
-            </div>
-            <div class="video-info">
-              <span class="video-tag">Comparison</span>
-              <h4>LED vs. Traditional Lighting</h4>
-              <p>A side-by-side comparison of LED, fluorescent, and incandescent — energy usage, lifespan, color temperature, and cost.</p>
-            </div>
+          <div class="guide-card">
+            <span class="guide-tag">Installation Process</span>
+            <h4>What Happens During a Standby Generator Installation</h4>
+            <p>A clean, code-compliant generator install coordinates electrical, gas/fuel, setbacks, and county inspection from day one.</p>
+            <ul class="guide-points">
+              <li><strong>1. NEC Load Calculation:</strong> We size the generator (typically 14kW–26kW residential; 30kW–500kW+ commercial) and add smart load-shed modules for A/C or electric heat if needed.</li>
+              <li><strong>2. Placement &amp; Clearances:</strong> Must meet manufacturer and NFPA 37 clearances from windows, doors, soffits, and property lines.</li>
+              <li><strong>3. Transfer Switch &amp; Conduit:</strong> We install the service-rated ATS beside your meter/panel, pull control &amp; feeder wiring in conduit, and bond the grounding electrode system.</li>
+              <li><strong>4. Permit, Inspection &amp; Load Test:</strong> County electrical inspection + simulated power-outage transfer test so you know it works before you need it.</li>
+            </ul>
+            <div class="guide-callout"><strong>Already bought a generator?</strong> We handle the complete electrical install, ATS, and county permit. <a href="tel:9193667695">Call (919) 366-7695</a>.</div>
           </div>
         </div>
       </div>
 
-      <div class="topic-section">
+      <!-- SECTION 2: SOLAR & BATTERY STORAGE -->
+      <div class="topic-section" id="solar">
         <div class="topic-header">
-          <span class="section-eyebrow">EV Charging</span>
-          <h3>Electric Vehicle Charging</h3>
-          <p>Considering an EV charger for your home or business? These videos break down the options.</p>
+          <span class="section-eyebrow">Solar &amp; Energy Storage</span>
+          <h3>Solar Installation &amp; Battery Backup — How It Works</h3>
+          <p>Solar and battery storage (like Tesla Powerwall 3 and hybrid inverters) are booming across North Carolina — here is the straight electrical truth without the door-to-door sales hype.</p>
         </div>
-        <div class="video-grid">
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
-            </div>
-            <div class="video-info">
-              <span class="video-tag">EV Charging</span>
-              <h4>EV Charging Levels Explained</h4>
-              <p>Level 1 vs. Level 2 vs. DC Fast Charging — what each one means, how fast they charge, and which one you need at home.</p>
-            </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <span class="guide-tag">How Solar Works</span>
+            <h4>Grid-Tied vs. Hybrid Battery vs. Off-Grid Solar</h4>
+            <p>Solar panels generate DC electricity; an inverter converts it to usable AC power for your building. The big decision is what happens when the utility grid goes down:</p>
+            <ul class="guide-points">
+              <li><strong>Grid-Tied Only (No Battery):</strong> Cuts your monthly electric bill, but <strong>shuts off automatically during a power outage</strong> (anti-islanding safety rule) so it won't backfeed utility lines.</li>
+              <li><strong>Hybrid Solar + Battery (Powerwall 3, EG4, Enphase):</strong> Powers your home or shop seamlessly during outages, stores daytime solar for peak evening rates, and can pair with a backup generator.</li>
+              <li><strong>Off-Grid Solar (Barns, Farms, Detached Shops):</strong> Dedicated solar array + hybrid inverter + LiFePO4 battery bank where running new Duke Energy poles/trenching would cost $20,000+.</li>
+            </ul>
+            <div class="guide-callout"><strong>Planning a roof, barn, or battery system?</strong> Get an honest electrical evaluation from a licensed NC Unlimited contractor. <a href="contact.html">Ask Dave →</a></div>
           </div>
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
-            </div>
-            <div class="video-info">
-              <span class="video-tag">Installation</span>
-              <h4>Home EV Charger Installation</h4>
-              <p>What's involved in installing a Level 2 charger at home — panel requirements, wiring, permits, and what to expect.</p>
-            </div>
+          <div class="guide-card">
+            <span class="guide-tag">NC Solar Rules</span>
+            <h4>Duke Energy Net Metering, Rapid Shutdown &amp; Permits in NC</h4>
+            <p>Most solar headaches come from bad electrical design — undersized busbars, skipped permits, or utility interconnection delays.</p>
+            <ul class="guide-points">
+              <li><strong>120% Busbar Rule (NEC 705.12):</strong> A standard 200A panel with a 200A main breaker limits backfed solar breakers to 40A unless you derate the main breaker or do a line-side tap.</li>
+              <li><strong>Rapid Shutdown (NEC 690.12):</strong> Required on roof-mounted arrays so firefighters can de-energize roof conductors to safe voltage within 30 seconds.</li>
+              <li><strong>Duke Energy Interconnection:</strong> Requires a stamped one-line diagram, equipment spec sheets, exterior lockable AC disconnect, and utility witness/meter swap before flipping on.</li>
+            </ul>
+            <div class="guide-callout"><strong>Need solar electrical tie-in, battery backup, or troubleshooting?</strong> <a href="contact.html">Schedule a site review →</a></div>
           </div>
         </div>
       </div>
 
-      <div class="topic-section" style="margin-bottom:0">
+      <!-- SECTION 3: EV CHARGERS -->
+      <div class="topic-section" id="ev">
         <div class="topic-header">
-          <span class="section-eyebrow">Low Voltage &amp; Data</span>
-          <h3>Networking &amp; Structured Cabling</h3>
-          <p>From Cat6 runs to fiber optic backbone — understanding your building's data infrastructure.</p>
+          <span class="section-eyebrow">High-Demand Upgrades</span>
+          <h3>EV Chargers — Home &amp; Commercial Charging</h3>
+          <p>EV charging is a continuous high-amperage load running for hours at a time. Cutting corners on wire size or receptacles is the #1 cause of melted garage outlets.</p>
         </div>
-        <div class="video-grid">
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
-            </div>
-            <div class="video-info">
-              <span class="video-tag">Cabling</span>
-              <h4>Structured Cabling Explained</h4>
-              <p>What structured cabling is, why it matters for your business, and the difference between Cat5e, Cat6, and Cat6A.</p>
-            </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <span class="guide-tag">Level 1 vs. Level 2</span>
+            <h4>Hardwired 48A Wall Connector vs. NEMA 14-50 Outlet</h4>
+            <p>A standard 120V wall outlet (Level 1) only adds 3–5 miles/hour. A dedicated 240V Level 2 charger adds <strong>30–44 miles/hour</strong> — waking up with a full battery every morning.</p>
+            <ul class="guide-points">
+              <li><strong>Hardwired (Recommended — 60A breaker / 48A charging):</strong> Fewer failure points, no plug to overheat, no nuisance-tripping GFCI breaker issues on most EVSE units, and faster charging for Tesla, Rivian, Ford, and Hyundai/Kia.</li>
+              <li><strong>NEMA 14-50 Receptacle (50A breaker / 40A max charging):</strong> Must use a <strong>heavy-duty EV-rated industrial receptacle</strong> (Hubbell / Bryant) + GFCI breaker per 2020 NEC 625.54 — never a $10 residential dryer/range outlet.</li>
+              <li><strong>Continuous Load Rule (125%):</strong> EV chargers run at 80% of breaker rating (48A on a 60A circuit; 40A on a 50A circuit) using properly torqued copper conductors.</li>
+            </ul>
+            <div class="guide-callout"><strong>Want a clean, permitted EV charger install?</strong> <a href="contact.html">Get a flat quote for your garage or fleet →</a></div>
           </div>
-          <div class="video-card">
-            <div class="video-wrap">
-              <div class="video-coming">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span class="video-coming-title">Video Coming Soon</span>
-                <span class="video-coming-sub">Our team is currently filming this one. Check back shortly.</span>
-              </div>
-            </div>
-            <div class="video-info">
-              <span class="video-tag">Fiber</span>
-              <h4>Fiber Optic Basics</h4>
-              <p>How fiber optic cables transmit data using light, the difference between single-mode and multi-mode, and why fiber is the future.</p>
-            </div>
+          <div class="guide-card">
+            <span class="guide-tag">Commercial &amp; Multi-Unit</span>
+            <h4>Workplace, Retail &amp; Multi-Charger EV Load Management</h4>
+            <p>Adding EV chargers to an office, apartment complex, or commercial parking lot doesn't always require a massive new utility transformer.</p>
+            <ul class="guide-points">
+              <li><strong>Power Sharing / Load Management:</strong> Smart commercial chargers dynamically split available amps across multiple stalls so you can serve 4–8 vehicles off existing panel capacity.</li>
+              <li><strong>Bollards, Trenching &amp; Pedestals:</strong> Proper Sch 40/80 conduit depth, rigid steel stub-ups, concrete bases, and ADA stall placement.</li>
+              <li><strong>Utility Rebates &amp; Tax Credits:</strong> Duke Energy periodically offers residential charger prep credits and commercial EV make-ready incentives — ask before trenching.</li>
+            </ul>
+            <div class="guide-callout"><strong>Adding EV charging for customers or fleet vehicles?</strong> <a href="contact.html">Request a commercial site walk →</a></div>
           </div>
         </div>
       </div>
+
+      <!-- SECTION 4: PANELS, SMART HOME & SURGE -->
+      <div class="topic-section" id="panels">
+        <div class="topic-header">
+          <span class="section-eyebrow">Modern Upgrades</span>
+          <h3>Panels, Smart Load Management &amp; Whole-Home Surge</h3>
+          <p>The fastest-growing upgrades homeowners and property managers are investing in right now — protecting expensive appliances and unlocking panel capacity.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <span class="guide-tag">Trending Upgrade</span>
+            <h4>Smart Electrical Panels &amp; Whole-Home Surge Protection</h4>
+            <p>Modern homes are packed with sensitive electronics (mini-splits, induction ranges, EV chargers, tankless heaters) that standard power strips cannot protect.</p>
+            <ul class="guide-points">
+              <li><strong>Whole-Home Surge Protection (NEC 230.67):</strong> Required on new and replaced residential services. A Type 1/Type 2 SPD mounted right at your panel clamps lightning and utility spikes before they fry your HVAC board or appliances.</li>
+              <li><strong>Smart Panels &amp; Load Controllers (SPAN / Eaton / DCC):</strong> Lets you monitor circuit-by-circuit power from your phone, shed non-essential loads automatically during outages, and add EVs or heat pumps without a 400A trench.</li>
+            </ul>
+            <div class="guide-callout"><strong>Upgrading an older panel?</strong> We install whole-home surge protection standard on every service change. <a href="contact.html">Request pricing →</a></div>
+          </div>
+          <div class="guide-card">
+            <span class="guide-tag">Safety &amp; Capacity</span>
+            <h4>100A to 200A Panel Upgrades, Tripping Breakers &amp; GFCI/AFCI</h4>
+            <p>Your panel is the heart of your building. Knowing when it's a simple worn breaker vs. an overloaded or hazardous panel saves money and prevents fires.</p>
+            <ul class="guide-points">
+              <li><strong>Hazardous Legacy Panels:</strong> Federal Pacific (Stab-Lok), Zinsco, and Sylvania panels have documented breaker-failure histories and are frequently flagged by home insurers.</li>
+              <li><strong>Why Breakers Trip:</strong> Overloaded circuit (too many appliances), short circuit, ground fault, or a weak/aging breaker. Repeated trips should always be diagnosed — never upsize a breaker without upsizing the wire.</li>
+              <li><strong>GFCI vs. AFCI:</strong> GFCIs protect people from shock in wet areas (kitchens, baths, garages, exterior); AFCIs detect hidden arc faults inside walls before they start fires.</li>
+            </ul>
+            <div class="guide-callout"><strong>Flickering lights or tripping breakers?</strong> <a href="tel:9193667695">Call (919) 366-7695</a> for fast troubleshooting.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: COMMERCIAL & GENERAL CONTRACTORS -->
+      <div class="topic-section" id="commercial">
+        <div class="topic-header">
+          <span class="section-eyebrow">For General Contractors &amp; Facility Managers</span>
+          <h3>Commercial Electrical, Permitting &amp; Duke Energy Service</h3>
+          <p>Why GCs, restaurant developers, and property managers across North Carolina partner with an Unlimited licensed contractor from pre-construction through Electrical Final.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <span class="guide-tag">NC Licensing Law</span>
+            <h4>NC Unlimited (#U32844) vs. Limited Electrical License</h4>
+            <p>Hiring the wrong license class on a commercial build-out can halt your permit and fail inspection.</p>
+            <ul class="guide-points">
+              <li><strong>Limited License Cap:</strong> North Carolina caps Limited electrical contractors at <strong>$60,000 total project value</strong> — and NCBEEC rules count <em>owner- and GC-furnished gear and fixtures</em> toward that cap.</li>
+              <li><strong>Unlimited License (#U32844):</strong> No dollar limit, statewide authority across all 100 NC counties for ground-up retail, QSR restaurants, warehouses, industrial, and 800A–4000A+ services.</li>
+            </ul>
+            <div class="guide-callout"><strong>Need a bid on a commercial plan set?</strong> Email plans to <a href="mailto:info@damoreent.com">info@damoreent.com</a> or <a href="contact.html">submit an RFQ →</a></div>
+          </div>
+          <div class="guide-card">
+            <span class="guide-tag">Schedule Protection</span>
+            <h4>Duke Energy Commercial Load Sheets &amp; Passing Final Inspection</h4>
+            <p>Two things delay commercial Certificates of Occupancy more than anything else: utility meter-set bottlenecks and failed Electrical Finals.</p>
+            <ul class="guide-points">
+              <li><strong>Duke Energy Early Submittal:</strong> Submit accurate Commercial Service Load Sheets, riser diagrams, and transformer pad/CT cabinet specs early — Duke scheduling typically requires 20+ business days after pad inspection.</li>
+              <li><strong>First-Pass Electrical Final Checklist:</strong> Verified grounding/Ufer &amp; water-pipe bond, 800A+ outward-swinging panic hardware, NEC 110.26 working clearances, engraved disconnect labels, arc-flash &amp; available fault-current markings, and typed panel schedules.</li>
+              <li><strong>Structured Cabling &amp; LED:</strong> We also run Cat6/Cat6A, fiber optic backbone, and high-efficiency commercial LED lighting under one roof.</li>
+            </ul>
+            <div class="guide-callout"><strong>Building in Wake, Johnston, Durham, Catawba, Cabarrus, or Mecklenburg?</strong> <a href="contact.html">Partner with D'Amore →</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6: NC CODE FAQS -->
+      <div class="topic-section" id="faq" style="margin-bottom:0">
+        <div class="topic-header">
+          <span class="section-eyebrow">Quick Answers</span>
+          <h3>North Carolina Electrical FAQs</h3>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need a permit for an EV charger, generator, or panel upgrade in North Carolina?</summary>
+            <div class="faq-body">Yes. Wake, Johnston, Durham, Mecklenburg, Catawba, Cabarrus, and surrounding NC counties require an electrical permit and inspection for new 240V EV circuits, standby generators, transfer switches, solar/battery systems, and panel upgrades. We pull the permit under NC License #U32844 and meet the inspector so your insurance and resale stay protected.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I add a Level 2 EV charger to my 200A panel without upgrading to 400A?</summary>
+            <div class="faq-body">Usually yes. We perform an NEC Article 220 load calculation on your existing service. Even if your 200A panel is tight, hardwiring an adjustable-amperage EV charger or adding an approved smart load-management controller often lets you charge fast without spending thousands on a utility service upgrade.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How long does a standby generator or solar + battery installation take?</summary>
+            <div class="faq-body">Electrical installation itself typically takes 1–3 days on site once equipment is on hand. The main lead times are county permitting, utility interconnection (for grid-tied solar with Duke Energy), and gas-line coordination for standby generators. We map out the full timeline before you commit.</div>
+          </details>
+          <details class="faq-item">
+            <summary>What warranty do you provide on electrical work?</summary>
+            <div class="faq-body">D'Amore Enterprises Inc. provides a one-year warranty on materials and workmanship from your Electrical Final inspection date, backed by full insurance and NC Unlimited License #U32844.</div>
+          </details>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -265,11 +435,11 @@
     <div class="container">
       <div class="cta-box">
         <div class="cta-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
-        <h2>Have a Question About Your Electrical System?</h2>
-        <p>Our team is happy to answer questions, explain options, and help you make the right decision for your home or business. No obligation — just honest answers.</p>
+        <h2>Have a Question About Generators, Solar, EV, or Commercial Power?</h2>
+        <p>Talk directly with a licensed NC Unlimited electrical contractor. Honest sizing, clear pricing, zero pressure.</p>
         <div class="cta-actions">
           <a href="tel:9193667695" class="btn btn-primary btn-lg">(919) 366-7695</a>
-          <a href="contact.html" class="btn btn-outline-white btn-lg">Ask Us a Question</a>
+          <a href="contact.html" class="btn btn-outline-white btn-lg">Request a Free Quote</a>
         </div>
       </div>
     </div>
@@ -285,5 +455,53 @@
     <div class="footer-bottom"><div class="container footer-bottom-inner"><span>© 2026 D'Amore Enterprises Inc. All rights reserved. | NC License #U32844</span><div class="footer-nav"><a href="gallery.html">Gallery</a><a href="learn.html">Learn</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><span class="footer-motto">Honor · Courage · Commitment</span></div></div>
   </footer>
   <script src="main.js"></script>
+  <script>
+    // ── PANEL & HIGH-LOAD READINESS CHECKER ──
+    function updatePanelCalc() {
+      const amps = parseInt(document.getElementById('calc-panel').value, 10);
+      const slots = document.getElementById('calc-slots').value;
+      const load = document.getElementById('calc-load').value;
+      const out = document.getElementById('panelResult');
+      let title = '', msg = '';
+
+      if (amps === 100) {
+        title = 'Likely Needs a 200A Panel Upgrade (or Smart Load Control)';
+        msg = load === 'ev'
+          ? 'A 100A service is usually near capacity. We can either upgrade to a 200A panel (future-proofing for EV, generator & solar) or evaluate a smart load-management controller if you want to avoid a service change.'
+          : 'A 100A panel typically lacks the headroom for a standby generator, solar+battery, or large subpanel. A 200A service upgrade is the cleanest, code-compliant foundation.';
+      } else if (slots === 'none') {
+        title = 'Capacity Likely OK — Space Is the Bottleneck';
+        msg = 'Your ' + amps + 'A service may have enough amperage, but with 0 open breaker slots you will likely need a subpanel, tandem breakers (if panel-listed), or a smart panel upgrade. An NEC Article 220 load calc confirms in minutes.';
+      } else if (load === 'solar') {
+        title = 'Great Candidate for Solar + Battery Backup';
+        msg = 'Your ' + amps + 'A panel with open spaces is a strong starting point. Under the NEC 120% busbar rule, we verify backfeed limits, rapid shutdown, and Duke Energy interconnection before installation.';
+      } else if (load === 'gen') {
+        title = 'Ready for Standby Generator + ATS Sizing';
+        msg = 'A ' + amps + 'A service pairs cleanly with a 200A service-rated Automatic Transfer Switch (ATS) or a 50A portable interlock kit. We size the kW rating and load-shed modules based on your HVAC and appliances.';
+      } else {
+        title = 'Strong Fit — Ready for a Dedicated 240V Circuit';
+        msg = 'Most ' + amps + 'A panels with open spaces can support a hardwired 48A/60A EV charger or dedicated 50A–100A subpanel cleanly with a county permit and quick load verification.';
+      }
+      out.innerHTML = '<strong>' + title + '</strong><br />' + msg;
+    }
+
+    // ── COMMERCIAL LED SAVINGS ESTIMATOR ──
+    function updateLedCalc() {
+      const count = Math.max(1, parseInt(document.getElementById('led-count').value || '1', 10));
+      const [oldW, newW] = document.getElementById('led-type').value.split(',').map(Number);
+      const hrs = Math.min(24, Math.max(1, parseFloat(document.getElementById('led-hours').value || '12')));
+      const savedWatts = (oldW - newW) * count;
+      const annualKwh = Math.round((savedWatts / 1000) * hrs * 365);
+      const annualDollars = Math.round(annualKwh * 0.13);
+      document.getElementById('ledResult').innerHTML =
+        '<strong>Est. Annual Savings: ~$' + annualDollars.toLocaleString() + ' / year</strong><br />' +
+        'Cuts roughly <strong>' + annualKwh.toLocaleString() + ' kWh/yr</strong> (' + Math.round(((oldW - newW) / oldW) * 100) + '% lighting energy reduction) across ' + count + ' fixtures — plus lower maintenance & cooler spaces.';
+    }
+
+    ['calc-panel', 'calc-slots', 'calc-load'].forEach(id => document.getElementById(id).addEventListener('change', updatePanelCalc));
+    ['led-count', 'led-type', 'led-hours'].forEach(id => document.getElementById(id).addEventListener('input', updateLedCalc));
+    updatePanelCalc();
+    updateLedCalc();
+  </script>
 </body>
 </html>
