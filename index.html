@@ -11,6 +11,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="photos/logo-favicon.png" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    .nc-map-card { background: #0E1B2A; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(14,27,42,0.18); border: 1px solid rgba(230,180,34,0.28); display: flex; flex-direction: column; min-height: 440px; }
+    #ncProjectMap { width: 100%; flex: 1; min-height: 390px; z-index: 1; }
+    .nc-map-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: #0E1B2A; color: #D8E2EC; font-size: 0.82rem; font-weight: 500; border-top: 1px solid rgba(255,255,255,0.08); }
+    .nc-map-legend-items { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nc-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .nc-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .nc-dot-hq { background: #E6B422; box-shadow: 0 0 0 3px rgba(230,180,34,0.3); }
+    .nc-dot-active { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,0.3); }
+    .nc-dot-done { background: #1B365D; border: 2px solid #E6B422; }
+    .nc-pin-pulse { width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 2.5px solid #0E1B2A; box-shadow: 0 0 0 4px rgba(245,158,11,0.35), 0 2px 6px rgba(0,0,0,0.4); }
+    .nc-pin-hq { width: 22px; height: 22px; border-radius: 50%; background: #E6B422; border: 2.5px solid #0E1B2A; color: #0E1B2A; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px rgba(230,180,34,0.35), 0 3px 8px rgba(0,0,0,0.45); }
+    .nc-pin-done { width: 14px; height: 14px; border-radius: 50%; background: #1B365D; border: 2.5px solid #E6B422; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+    .leaflet-popup-content-wrapper { border-radius: 10px; border-top: 3px solid #E6B422; font-family: 'Barlow', sans-serif; }
+    .nc-pop-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 4px; margin-bottom: 5px; }
+    .nc-pop-hq { background: #0E1B2A; color: #E6B422; }
+    .nc-pop-active { background: #FEF3C7; color: #92400E; }
+    .nc-pop-done { background: #E0E7FF; color: #1E3A8A; }
+    .nc-pop-title { font-weight: 700; color: #0E1B2A; font-size: 0.95rem; margin: 0 0 2px; }
+    .nc-pop-city { font-size: 0.8rem; color: #52606D; margin: 0 0 4px; }
+    .nc-pop-scope { font-size: 0.82rem; color: #334E68; margin: 0; }
+  </style>
 
   <link rel="canonical" href="https://www.damoreelectric.com/" />
   <meta property="og:type" content="website" />
@@ -348,14 +371,19 @@
           </div>
           <div class="area-cities">
             <span>Clayton</span><span>Raleigh</span><span>Durham</span><span>Cary</span>
-            <span>Garner</span><span>Smithfield</span><span>Wilson</span><span>Rocky Mount</span>
+            <span>Garner</span><span>Smithfield</span><span>Rolesville</span><span>Apex</span>
+            <span>Salisbury</span><span>Concord</span><span>Denver</span><span>Charlotte</span>
           </div>
         </div>
-        <div class="area-map-placeholder">
-          <div class="map-inner">
-            <span><svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor" opacity="0.6"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></span>
-            <p>North Carolina</p>
-            <p class="map-sub">Headquartered in Clayton, NC</p>
+        <div class="nc-map-card">
+          <div id="ncProjectMap" aria-label="Interactive North Carolina active and completed projects map"></div>
+          <div class="nc-map-legend">
+            <div class="nc-map-legend-items">
+              <span class="nc-legend-item"><span class="nc-dot nc-dot-hq"></span> HQ (Clayton, NC)</span>
+              <span class="nc-legend-item"><span class="nc-dot nc-dot-active"></span> Active Projects</span>
+              <span class="nc-legend-item"><span class="nc-dot nc-dot-done"></span> Recent Completed</span>
+            </div>
+            <span style="opacity:.75;font-size:.75rem">Click any pin for project details</span>
           </div>
         </div>
       </div>
@@ -469,5 +497,46 @@
   </footer>
 
   <script src="main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function initNCMap() {
+      const el = document.getElementById('ncProjectMap');
+      if (!el || typeof L === 'undefined') return;
+      const map = L.map(el, { scrollWheelZoom: false, attributionControl: true }).setView([35.62, -79.72], 7);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 18
+      }).addTo(map);
+
+      const icons = {
+        hq: L.divIcon({ className: '', html: '<div class="nc-pin-hq">★</div>', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12] }),
+        active: L.divIcon({ className: '', html: '<div class="nc-pin-pulse"></div>', iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10] }),
+        done: L.divIcon({ className: '', html: '<div class="nc-pin-done"></div>', iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -9] })
+      };
+
+      const projects = [
+        { lat: 35.6507, lng: -78.4564, type: 'hq', badge: 'Headquarters', title: "D'Amore Enterprises Inc.", city: 'Clayton, NC', scope: 'NC Unlimited Electrical License #U32844 · Marine Veteran-Owned' },
+        { lat: 35.5312, lng: -81.0298, type: 'active', badge: 'Active Project', title: "Zaxby's Commercial Build-Out", city: 'Denver, NC (Catawba County)', scope: 'Ground-up commercial electrical, 1000A service, kitchen & site power' },
+        { lat: 35.4244, lng: -80.6644, type: 'active', badge: 'Active Project', title: "Zaxby's Commercial Build-Out", city: 'Concord, NC (Cabarrus County)', scope: 'Ground-up commercial electrical, 1200A service & site lighting' },
+        { lat: 35.8758, lng: -78.5735, type: 'active', badge: 'Active Project', title: 'WRAL Soccer Park / NCFC', city: 'Raleigh, NC (Wake County)', scope: 'Commercial facility electrical, site power & automated controls' },
+        { lat: 35.8396, lng: -78.6805, type: 'active', badge: 'Active Project', title: 'Crabtree Valley Mall', city: 'Raleigh, NC (Wake County)', scope: 'Commercial retail electrical, exterior & parking-deck lighting' },
+        { lat: 35.6710, lng: -80.4742, type: 'active', badge: 'Active Project', title: 'Commercial Facility', city: 'Salisbury, NC (Rowan County)', scope: 'Commercial life-safety & facility electrical systems' },
+        { lat: 35.9219, lng: -78.4581, type: 'done', badge: 'Completed', title: 'The Learning Experience', city: 'Rolesville, NC (Wake County)', scope: 'Ground-up commercial electrical & 800A service — Electrical Final Passed' },
+        { lat: 35.9940, lng: -78.8986, type: 'done', badge: 'Completed', title: 'MHC Kenworth Facility', city: 'Durham, NC (Durham County)', scope: 'Commercial / industrial facility electrical service' },
+        { lat: 35.2271, lng: -80.8431, type: 'done', badge: 'Completed', title: 'Commercial Warehouse & Facility', city: 'Charlotte, NC (Mecklenburg County)', scope: 'Commercial warehouse electrical & service upgrades' },
+        { lat: 35.7327, lng: -78.8503, type: 'done', badge: 'Completed', title: 'Commercial Facility Upgrade', city: 'Apex, NC (Wake County)', scope: 'Commercial electrical distribution & lighting' }
+      ];
+
+      const bounds = [];
+      projects.forEach(p => {
+        bounds.push([p.lat, p.lng]);
+        const cls = p.type === 'hq' ? 'nc-pop-hq' : (p.type === 'active' ? 'nc-pop-active' : 'nc-pop-done');
+        const html = `<div style="min-width:190px"><span class="nc-pop-badge ${cls}">${p.badge}</span><div class="nc-pop-title">${p.title}</div><div class="nc-pop-city">${p.city}</div><div class="nc-pop-scope">${p.scope}</div></div>`;
+        L.marker([p.lat, p.lng], { icon: icons[p.type] }).addTo(map).bindPopup(html);
+      });
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 8 });
+    })();
+  </script>
 </body>
 </html>
